@@ -7,7 +7,7 @@ This container propagates signal (default: SIGHUP) to labeled containers. It req
 Name | Default | Comment
 --- | --- | ---
 DOCKER_HOST | unix:///var/run/docker.sock |
-LABEL | com.github.DevOps-In-formation.docker_signal_propagator |
+LABEL | com.github.eorea.docker_signal_propagator |
 SIGNAL | SIGHUP | 0 < SIGNAL < 32
 
 ## Signals not propagated
