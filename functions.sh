@@ -1,10 +1,33 @@
+# The MIT License (MIT)
+#
+# Copyright (c) 2015-2017 Yves Blusseau
+# Copyright (c) 2017-2022 Nicolas Duchon
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 function docker_api {
     local URI
     local ARGS=(-s)
     local METHOD=${2:-GET}
 
     if [[ -n "${3:-}" ]]; then
-        ARGS+=(-d "$3")
+        ARGS+=(-d "${3}")
     fi
     if [[ -z "${DOCKER_HOST}" ]];then
         echo "Error DOCKER_HOST variable not set" >&2
@@ -17,7 +40,7 @@ function docker_api {
         URI="http://${DOCKER_HOST#*://}"
     fi
     [[ $METHOD = "POST" ]] && ARGS+=(-H 'Content-Type: application/json')
-    curl "${ARGS[@]}" -X "${METHOD}" "${URI}$1"
+    curl "${ARGS[@]}" -X "${METHOD}" "${URI}${1}"
 }
 
 function docker_kill {
@@ -27,5 +50,5 @@ function docker_kill {
 }
 
 function labeled_cid {
-    docker_api "/containers/json" | jq -r '.[] | select(.Labels["'"$1"'"])|.Id'
+    docker_api "/containers/json" | jq -r '.[] | select(.Labels["'"${1}"'"])|.Id'
 }

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# Copyright (c) Eduardo Orea 2025. Licensed under the EUPL-1.2 or later
+
 source functions.sh
 
 if [[ "${SIGNAL}" =~ ^[0-9]+$ ]]; then
